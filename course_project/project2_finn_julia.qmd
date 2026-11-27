@@ -1,116 +1,105 @@
 ```{python}
 import re
-
-with open("tyutchev_modern.txt", "r", encoding="utf-8") as f:
-    modern_text = f.read()
-
-with open("tyutchev_old.txt", "r", encoding="utf-8") as f:
-    old_text = f.read()
-```
-This code opens my two text files containing Russian poems.
-```{python}
-title_split = old_text.split("===")
-title_split = [t.strip() for t in title_split if t != ""]
-poem_dict = {}
-poem_name = ""
-for t in title_split:
-    if t == t.upper():
-        poem_name = t
-        poem_dict[poem_name] = ""
-    else:
-        poem_dict[poem_name] += t
-
-old_words = []
-
-poems_cleaned = {}
-for poem_name, poem_text in poem_dict.items():
-    poems_cleaned[poem_name] = re.split(r"[\W]+", poem_text.lower())
-    poems_cleaned[poem_name] = [w for w in poems_cleaned[poem_name] if w != ""]
-    old_words += poems_cleaned[poem_name]
-
-print(old_words)
-```
-This code splits the old poems into individual words and removes blank spaces as well as non-word characters. I built dictionaries and then used those to store the poem titles and their corresponding text. Then I combined them at the end to get the cleaned words of the entire text.
-```{python}
-title_split = modern_text.split("===")
-title_split = [t.strip() for t in title_split if t != ""]
-poem_dict = {}
-poem_name = ""
-for t in title_split:
-    if t == t.upper():
-        poem_name = t
-        poem_dict[poem_name] = ""
-    else:
-        poem_dict[poem_name] += t
-
-modern_words = []
-
-m_poems_cleaned = {}
-for poem_name, poem_text in poem_dict.items():
-    m_poems_cleaned[poem_name] = re.split(r"[\W]+", poem_text.lower())
-    m_poems_cleaned[poem_name] = [w for w in m_poems_cleaned[poem_name] if w != ""]
-    modern_words += m_poems_cleaned[poem_name]
-
-print(modern_words)
-```
-This code splits the modern poems into individual words and removes blank spaces as well as non-word characters. I built dictionaries and then used those to store the poem titles and their corresponding text. Then I combined them at the end to get the cleaned words of the entire text.
-```{python}
-print(old_words[:20])
-print(old_words[-20:])
-print(modern_words[:20])
-print(modern_words[-20:])
-modern_length = len(modern_words)
-old_length = len(old_words)
-print(modern_length)
-print(old_length)
-```
-This code prints the first and last 20 words of the old and modern text. It also prints the length of each text.
-```{python}
 import pandas as pd
 
-old_rows = []
-for w in old_words:
-    old_rows.append({"word": w})
+with open("emperor_1913.txt", "r", encoding="utf-8") as f:
+    modern_emperor_text = f.read()
 
-old_df = pd.DataFrame(old_rows)
-print(len(old_df))
-print(old_df.head(10))
-print(old_df.tail(10))
-```
-This code creates a DataFrame for the words in the old text. It prints the length of the DataFrame as well as the first and last 10 rows.
-```{python}
-modern_rows = []
-for w in modern_words:
-    modern_rows.append({"word": w})
+with open("emperor_2003.txt", "r", encoding="utf-8") as f:
+    old_emperor_text = f.read()
+with open("napoleon_1913.txt", "r", encoding="utf-8") as f:
+    modern_napoleon_text = f.read()
+with open("napoleon_2002.txt", "r", encoding="utf-8") as f:
+    old_napoleon_text = f.read()
+with open("sunrise_1913.txt", "r", encoding="utf-8") as f:
+    modern_sunrise_text = f.read()
+with open("sunrise_2003.txt", "r", encoding="utf-8") as f:
+    old_sunrise_text = f.read()
 
-modern_df = pd.DataFrame(modern_rows)
-print(len(modern_df))
-print(modern_df.head(10))
-print(modern_df.tail(10))
+print(modern_emperor_text[:100])
+print(old_emperor_text[:100])
+print(modern_napoleon_text[:100])
+print(old_napoleon_text[:100])
+print(modern_sunrise_text[:100])
+print(old_sunrise_text[:100])
 ```
-This code creates a DataFrame for the words in the modern text. It prints the length of the DataFrame as well as the first and last 10 rows.
+This code reads the text files and prints the first 100 words.
 ```{python}
-old_df.to_csv("project2_finn_julia_old.csv", index=False, encoding="utf-8-sig")
-modern_df.to_csv("project2_finn_julia_modern.csv", index=False, encoding="utf-8-sig")
+
+poems = [
+    "emperor_1913.txt",
+    "emperor_2003.txt",
+    "napoleon_1913.txt",
+    "napoleon_2002.txt",
+    "sunrise_1913.txt",
+    "sunrise_2003.txt"
+]
+
+data = []
+
+for poem in poems:
+    with open(poem, "r", encoding="utf-8") as f:
+        text = f.read()
+
+    lines = text.split("\n")
+    first_line = lines[0].strip()
+
+    if first_line.startswith("* * *"):
+        title = "ВОСХОДЪ СОЛНЦА."
+        poem_text = text
+    else:
+        title = first_line
+        poem_text = "\n".join(lines[1:]).strip()
+
+    poem_text = re.sub(r"\s+", " ", poem_text).strip()
+    poem_text = re.sub(r"\d+", "", poem_text)
+    words = re.split(r"[\W]+", poem_text.lower())
+    words = [w for w in words if w != ""]
+
+    year = poem.replace(".txt", "").split("_")[-1]
+
+    for w in words:
+        data.append({
+            "poem": title,
+            "edition": int(year),
+            "word": w
+        })
+
+poems_df = pd.DataFrame(data)
+
+print(poems_df)
+print((len)(poems_df))
+```
+This code puts the text files into a dictionary. Then it splits the texts into lines and takes the first line out of each poem into the title variable. I renamed the title in sunrise_2003 as its Russian title. The source I got it from did not include the title at the beginning. Next, I cleaned the code by removing white space, non-characters and I lowercased the text. I then split the text into words and removed all empty strings. Next, I created the variable for the year by taking the last part of each text file name. Finally, I created a DataFrame with the title, year, and each word in the text.
+
+
+```{python}
+poems_df.to_csv("project2_finn_julia_poems.csv", index=False, encoding="utf-8-sig")
 ```
 This code saves the DataFrames to CSV files.
-```{python}
-check1 = pd.read_csv("project2_finn_julia_old.csv")
-print(len(old_df), len(check1))
-check1.head()
-```
-This code reads the saved old text CSV file and prints the length of it as well as the first few rows.
-```{python}
-check2 = pd.read_csv("project2_finn_julia_modern.csv")
-print(len(modern_df), len(check2))
-check2.head()
-```
-This code reads the saved modern text CSV file and prints the length of it as well as the first few rows.
 
-I used AI to help brainstorm how to store the poems names and their corresponding text. I also used AI auto-complete in VS code when copying the same code and changing the variable names.
+```{python}
+check = pd.read_csv("project2_finn_julia_poems.csv")
+print(len(poems_df), len(check))
+check.head()
+```
+This code reads the saved  CSV file and prints the length of it as well as the first few rows.
 
+I used AI to help me create the cleaning code. I also used AI autocomplete when I knew what code I was writing but wanted to make the process fasteer. 
+
+Updated
 1.	The Raw Data
-My raw data is composed of two text files that each contain three poems by Tyutchev. I used ChatGPT to create the text files. I did not change my dataset from Component 1.
+My raw data consists of six text files. Each text file contains a poem written by Tyutchev. There are three poems in total but each poem has two versions, one in Old Russian (pre orthography reform) and one in Modern Russian.
+
+https://ru.wikisource.org/wiki/Наполеон_(Тютчев)/ПСС_1913_(ДО) - napoleon_1913
+https://ru.wikisource.org/wiki/Наполеон_(Тютчев)/ПСС_2002_(СО) - napoleon_2002
+
+https://ru.wikisource.org/wiki/Молчит_сомнительно_Восток_(Тютчев)/ПСС_1913_(ДО) - sunrise_1913
+https://ru.wikisource.org/wiki/Молчит_сомнительно_Восток_(Тютчев)/ПСС_2002_(СО) - sunrise_2003 
+
+https://ru.wikisource.org/wiki/Императору_Александру_II_(Тютчев)/ПСС_1913_(ДО) - emperor_1913
+https://ru.wikisource.org/wiki/Императору_Александру_II_(Тютчев)/ПСС_2002_(СО) - emperor_2003
+
 https://github.com/juliafinn9/LIN_301/blob/main/course_project/project1_finn_julia.qmd
 
 2.	Cleaning Steps
@@ -119,10 +108,10 @@ When I cleaned my data, I first split my text from the titles of the poems. Then
 I lowercased the text, which I believe will make the data a lot easier to analyze. However, it cost me being able to see what word each line starts with. However, if this becomes a problem later on, I can adjust my code. 
 
 3.	The Clean Table
-I created two tables for each text file. In my DataFrame, I created a row that gives the number of order of each word in the text. The column I made gives each word in the text. There are 420 rows in each table (420 words in each text file, excluding title names)
+I created one table that included all the poems. I had a row for each word in th poems. I also included the poem name and the edition of the poem. 
 
 4.	Still Messy
 
-When I created these text files from ChatGPT, I didn’t notice that the diacritics above a specific letter wasn’t included. I noticed this as I was looking through my data during this project. Before Component 3, I need to go and look back at the original source that ChatGPT got the poems from and see if the diacritics were included. If they were, I will need to figure out how to address that problem. 
-There is nothing in my data, that I wish I had kept. 
+
+I compared the 1913 version to the scan and it correctly showed the letters. I did some research about the missing diacritics, and I found that diacritics above ё are not used unless to remove ambiguity. 
 
