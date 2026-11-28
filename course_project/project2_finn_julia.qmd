@@ -115,3 +115,4 @@ I created one table that included all the poems. I had a row for each word in th
 
 I compared the 1913 version to the scan and it correctly showed the letters. I did some research about the missing diacritics, and I found that diacritics above ё are not used unless to remove ambiguity. 
 
+In the Napoleon poem, there is a difference in the 1913 and 2002 versions regarding plurals. удьба откликнулась на голосъ твой (singular subject) vs Судьбы откликнулись на голос твой! (plural subject). 

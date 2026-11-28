@@ -1,0 +1,12 @@
+```{python}
+import pandas as pd
+import re
+
+check = pd.read_csv("project2_finn_julia_poems.csv")
+check.head(10)
+print(len(check))
+check.tail(10)
+```
+```{python}
+
+```
