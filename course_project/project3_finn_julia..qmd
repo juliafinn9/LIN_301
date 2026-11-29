@@ -1,12 +1,75 @@
+---
+title: "Project 3"
+author: "Julia Finn"
+date: "2026-11-29"
+---
+
+1. Analysis Plan
+
+Through my analysis, I want to find the rate of the letter ъ in both versions and see how it differs. I also want to see if any older letters were removed in the later versions and if they were replaced with any other letters. I expect to see a much lower percentage of the letter ъ in the later versions. I also expect to see many of the older letters that were removed were replaced with new letters post-orthonographic reform. 
+
+2. Data Check
 ```{python}
 import pandas as pd
 import re
 
-check = pd.read_csv("project2_finn_julia_poems.csv")
-check.head(10)
-print(len(check))
-check.tail(10)
+poems_df = pd.read_csv("project2_finn_julia_poems.csv")
+print(len(poems_df))
+poems_df.head(10)
+```
+This code reads my Project 2 csv and prints the length and the first ten rows. There are 843 rows in total. 
+
+The only problem I found so far in my data is a sentence originally had a singular subject and in the later version it had a plural subject. As of now that will not get in the way of my analysis. I changed my cleaning code in Project 2. 
+
+3. Analyses
+```{python}
+poems_df["ъ_end"] = poems_df["word"].str.endswith("ъ")
+poems_df.head(10)
 ```
 ```{python}
+ъ_end = poems_df[(poems_df["word"].str.endswith("ъ"))]
+ъ_rate = poems_df.groupby("edition")["ъ_end"].mean() * 100
+ъ_rate
+```
+
+This code creates a new column in the DataFrame which checks if the word ends with the letter ъ. It also checks the rate of the letter ъ in each edition.
+
+Through this analysis, I found that the letter ъ was used in the 1913 edition but not in the 2002 or 2003 editions. To get better results, I will need to use a larger dataset which includes poems that use ъ in later versions. 
+
+```{python}
+from collections import Counter
+import matplotlib.pyplot as plt
+
+target_letters = ["ъ", "ѣ", "е", "і", "и", "ѳ", "ф", "ѵ"]
+results = {}
+
+for edition, group in poems_df.groupby("edition"):
+    counts = Counter()
+    for word in group["word"]:
+        counts.update(word)
+        
+    results[edition] = [counts[letter] for letter in target_letters]
+
+chart_df = pd.DataFrame(results, index=target_letters)
+chart_df.plot(kind="bar", figsize=(10, 5), rot=0)
+
+plt.title("Letter Usage in 1913 vs. 2002/2003")
+plt.xlabel("Letter")
+plt.ylabel("Total Count)")
+plt.legend(title="Edition")
+plt.grid(axis="y", linestyle="--", alpha=0.6)
+plt.tight_layout()
+plt.savefig("figures/letter_usage_comparison.png")
+plt.show()
 
 ```
+
+This code creates a list of my target letters that I am analyzing. Then it counts all the targeted letters in the poems organized by edition. Finally, it plots the counts on a bar graph and shows the titles and layout. 
+
+This bar graph shows how certain letters were only used pre-orthnographic reform and how others were only used post-reform. It also shows that some letters were present pre and post reform. 
+
+4. Interpretation
+
+My analyses revealed that there were very noticeable changes between the 1913 and 2002/2003 versions. I thought it was very interesting that the letters и and е were used more in the 1913 version rather than in the modern versions. As these letters absorbed і, ѵ, ѣ - this is probably due to a small dataset. I did not expect there to be no hard signs in the modern poems. For my final project, I will be adding poems to my dataset so that I can get a better look at how these letters are used. In my final project, I will also try to find a way to compare the spellings of the words and show what exactly happened in each differed spelling. 
+
+I used AI to help me figure out how to come up with the letter counts and display them on my bar graph. 

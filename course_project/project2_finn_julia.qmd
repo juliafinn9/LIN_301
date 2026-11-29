@@ -72,7 +72,6 @@ print((len)(poems_df))
 ```
 This code puts the text files into a dictionary. Then it splits the texts into lines and takes the first line out of each poem into the title variable. I renamed the title in sunrise_2003 as its Russian title. The source I got it from did not include the title at the beginning. Next, I cleaned the code by removing white space, non-characters and I lowercased the text. I then split the text into words and removed all empty strings. Next, I created the variable for the year by taking the last part of each text file name. Finally, I created a DataFrame with the title, year, and each word in the text.
 
-
 ```{python}
 poems_df.to_csv("project2_finn_julia_poems.csv", index=False, encoding="utf-8-sig")
 ```
