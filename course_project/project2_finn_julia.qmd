@@ -5,7 +5,7 @@ import pandas as pd
 with open("emperor_1913.txt", "r", encoding="utf-8") as f:
     modern_emperor_text = f.read()
 
-with open("emperor_2003.txt", "r", encoding="utf-8") as f:
+with open("emperor_2002.txt", "r", encoding="utf-8") as f:
     old_emperor_text = f.read()
 with open("napoleon_1913.txt", "r", encoding="utf-8") as f:
     modern_napoleon_text = f.read()
@@ -13,7 +13,7 @@ with open("napoleon_2002.txt", "r", encoding="utf-8") as f:
     old_napoleon_text = f.read()
 with open("sunrise_1913.txt", "r", encoding="utf-8") as f:
     modern_sunrise_text = f.read()
-with open("sunrise_2003.txt", "r", encoding="utf-8") as f:
+with open("sunrise_2002.txt", "r", encoding="utf-8") as f:
     old_sunrise_text = f.read()
 
 print(modern_emperor_text[:100])
@@ -28,11 +28,11 @@ This code reads the text files and prints the first 100 words.
 
 poems = [
     "emperor_1913.txt",
-    "emperor_2003.txt",
+    "emperor_2002.txt",
     "napoleon_1913.txt",
     "napoleon_2002.txt",
     "sunrise_1913.txt",
-    "sunrise_2003.txt"
+    "sunrise_2002.txt"
 ]
 
 data = []
@@ -94,10 +94,10 @@ https://ru.wikisource.org/wiki/Наполеон_(Тютчев)/ПСС_1913_(ДО
 https://ru.wikisource.org/wiki/Наполеон_(Тютчев)/ПСС_2002_(СО) - napoleon_2002
 
 https://ru.wikisource.org/wiki/Молчит_сомнительно_Восток_(Тютчев)/ПСС_1913_(ДО) - sunrise_1913
-https://ru.wikisource.org/wiki/Молчит_сомнительно_Восток_(Тютчев)/ПСС_2002_(СО) - sunrise_2003 
+https://ru.wikisource.org/wiki/Молчит_сомнительно_Восток_(Тютчев)/ПСС_2002_(СО) - sunrise_2002 
 
 https://ru.wikisource.org/wiki/Императору_Александру_II_(Тютчев)/ПСС_1913_(ДО) - emperor_1913
-https://ru.wikisource.org/wiki/Императору_Александру_II_(Тютчев)/ПСС_2002_(СО) - emperor_2003
+https://ru.wikisource.org/wiki/Императору_Александру_II_(Тютчев)/ПСС_2002_(СО) - emperor_2002
 
 https://github.com/juliafinn9/LIN_301/blob/main/course_project/project1_finn_julia.qmd
 

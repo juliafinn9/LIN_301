@@ -23,16 +23,15 @@ The only problem I found so far in my data is a sentence originally had a singul
 
 3. Analyses
 ```{python}
-poems_df["ъ_end"] = poems_df["word"].str.endswith("ъ")
+poems_df["contains_ъ"] = poems_df["word"].str.contains("ъ")
 poems_df.head(10)
 ```
 ```{python}
-ъ_end = poems_df[(poems_df["word"].str.endswith("ъ"))]
-ъ_rate = poems_df.groupby("edition")["ъ_end"].mean() * 100
+ъ_rate = poems_df.groupby("edition")["contains_ъ"].mean() * 100
 ъ_rate
 ```
 
-This code creates a new column in the DataFrame which checks if the word ends with the letter ъ. It also checks the rate of the letter ъ in each edition.
+This code creates a new column in the DataFrame which checks if the word contains the letter ъ. It also checks the rate of the letter ъ in each edition.
 
 Through this analysis, I found that the letter ъ was used in the 1913 edition but not in the 2002 or 2003 editions. To get better results, I will need to use a larger dataset which includes poems that use ъ in later versions. 
 
@@ -50,10 +49,11 @@ for edition, group in poems_df.groupby("edition"):
         
     results[edition] = [counts[letter] for letter in target_letters]
 
+print(results)
 chart_df = pd.DataFrame(results, index=target_letters)
 chart_df.plot(kind="bar", figsize=(10, 5), rot=0)
 
-plt.title("Letter Usage in 1913 vs. 2002/2003")
+plt.title("Letter Usage in 1913 vs. 2002")
 plt.xlabel("Letter")
 plt.ylabel("Total Count)")
 plt.legend(title="Edition")
