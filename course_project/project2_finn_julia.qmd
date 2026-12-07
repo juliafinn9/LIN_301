@@ -15,6 +15,14 @@ with open("sunrise_1913.txt", "r", encoding="utf-8") as f:
     modern_sunrise_text = f.read()
 with open("sunrise_2002.txt", "r", encoding="utf-8") as f:
     old_sunrise_text = f.read()
+with open("noon_1913.txt", "r", encoding="utf-8") as f:
+    modern_noon_text = f.read()
+with open("noon_2002.txt", "r", encoding="utf-8") as f:
+    old_noon_text = f.read()
+with open("contemporary_1913.txt", "r", encoding="utf-8") as f:
+    modern_contemporary_text = f.read()
+with open("contemporary_2002.txt", "r", encoding="utf-8") as f:
+    old_contemporary_text = f.read()
 
 print(modern_emperor_text[:100])
 print(old_emperor_text[:100])
@@ -22,6 +30,10 @@ print(modern_napoleon_text[:100])
 print(old_napoleon_text[:100])
 print(modern_sunrise_text[:100])
 print(old_sunrise_text[:100])
+print(modern_noon_text[:100])
+print(old_noon_text[:100])
+print(modern_contemporary_text[:100])
+print(old_contemporary_text[:100])
 ```
 This code reads the text files and prints the first 100 words.
 ```{python}
@@ -32,7 +44,11 @@ poems = [
     "napoleon_1913.txt",
     "napoleon_2002.txt",
     "sunrise_1913.txt",
-    "sunrise_2002.txt"
+    "sunrise_2002.txt",
+    "noon_1913.txt",
+    "noon_2002.txt",
+    "contemporary_1913.txt",
+    "contemporary_2002.txt"
 ]
 
 data = []
