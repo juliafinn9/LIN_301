@@ -47,15 +47,17 @@ for edition, group in poems_df.groupby("edition"):
     for word in group["word"]:
         counts.update(word)
         
-    results[edition] = [counts[letter] for letter in target_letters]
+    results[edition] = [
+      (counts[letter] / len(group["word"])) * 100 for letter in target_letters
+    ]
 
 print(results)
 chart_df = pd.DataFrame(results, index=target_letters)
 chart_df.plot(kind="bar", figsize=(10, 5), rot=0)
 
 plt.title("Letter Usage in 1913 vs. 2002")
-plt.xlabel("Letter")
-plt.ylabel("Total Count)")
+plt.xlabel("Letter", fontsize=14, fontweight="bold")
+plt.ylabel("Rate per 100 words", fontsize=14, fontweight="bold")
 plt.legend(title="Edition")
 plt.grid(axis="y", linestyle="--", alpha=0.6)
 plt.tight_layout()
@@ -63,6 +65,9 @@ plt.savefig("figures/letter_usage_comparison.png")
 plt.show()
 
 ```
+plt.xlabel("Target Letters", fontsize=14, fontweight="bold")
+plt.ylabel("Rate per 1,000 Words", fontsize=14, fontweight="bold")
+
 
 This code creates a list of my target letters that I am analyzing. Then it counts all the targeted letters in the poems organized by edition. Finally, it plots the counts on a bar graph and shows the titles and layout. 
 
