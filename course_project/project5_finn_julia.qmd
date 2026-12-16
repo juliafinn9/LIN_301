@@ -1,0 +1,77 @@
+---
+title: "Project 5"
+author: "Julia Finn"
+date: "2026-12-15"
+---
+
+```{python}
+import pandas as pd
+import re
+
+# Reads the csv file from Project 2 and prints the length and first ten rows of it. 
+
+poems_df = pd.read_csv("project2_finn_julia_poems.csv") # I added more poems into my dataset to get better results.
+print(len(poems_df))
+poems_df.head(10)
+```
+```{python}
+from collections import Counter
+import matplotlib.pyplot as plt
+
+target_letters = ["ъ", "ѣ", "е", "і", "и", "ѳ", "ф", "ѵ"] #letters that were affected by the orthographic reform.
+results = {}
+
+#calculates the amount of each target letter in each edition.
+
+for edition, group in poems_df.groupby("edition"):
+    counts = Counter()
+    for word in group["word"]:
+        counts.update(word)
+        
+    results[edition] = [
+      (counts[letter] / len(group["word"])) * 100 for letter in target_letters #I changed this line to calculate the rate per 100 words rather than use the raw data to be more accurate. 
+    ] 
+
+print(results)
+chart_df = pd.DataFrame(results, index=target_letters)
+chart_df.plot(kind="bar", figsize=(10, 5), rot=0)
+
+#uses matplotlib to create a bar graph of the results
+
+plt.title("Letter Usage in 1913 vs. 2002", fontsize=16, fontweight="bold")
+plt.xlabel("Letter", fontsize=14)
+plt.ylabel("Rate per 100 words", fontsize=14)
+plt.legend(title="Edition")
+plt.grid(axis="y", linestyle="--", alpha=0.6)
+plt.tight_layout()
+plt.savefig("figures/letter_usage_comparison.png")
+plt.show()
+
+```
+```{python}
+
+character_df = pd.read_csv('project2_finn_julia_poems.csv')
+
+#Separate the poems by edition 
+character_df_1913 = character_df[character_df['edition'] == 1913]
+character_df_2002 = character_df[character_df['edition'] == 2002]
+
+# Counts the amount of characters per poem in each edition 
+totals_1913 = character_df_1913.groupby('poem', sort=False)['word'].apply(''.join).str.len()
+totals_2002 = character_df_2002.groupby('poem', sort=False)['word'].apply(''.join).str.len()
+
+print(totals_1913)
+print(totals_2002)
+
+# I added this analysis to show how the amount of characters per poem changed after the orthographic reform.
+```
+
+## 5. Revisions 
+
+* I added more poems to my dataset to get better results. (Changed from Componenet 3)
+* I fixed my target letter chart my fixing the year to only be 2002 rather than 2002/2003. (Changed from Componenet 3)
+* I changed my bar chart to showcase the rate per 100 words rather than use the raw data. (Changed from Componenet 3)
+* I changed my pdf link to show the pdf directly rather than linking to the github page. (Changed from Component 4)
+* I changed the font on my website to make it more readable. (Changed from Component 4)
+
+I used AI to help me figure out how to come up with the letter counts and display them on my bar graph. I also used AI to help me figure out how to count the amount of characters in each poem. Finally, I used AI to help me figure out how to display Russian letters on my LaTeX paper. 

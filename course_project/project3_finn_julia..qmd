@@ -55,7 +55,7 @@ print(results)
 chart_df = pd.DataFrame(results, index=target_letters)
 chart_df.plot(kind="bar", figsize=(10, 5), rot=0)
 
-plt.title("Letter Usage in 1913 vs. 2002")
+plt.title("Letter Usage in 1913 vs. 2002", fontsize=16, fontweight="bold")
 plt.xlabel("Letter", fontsize=14)
 plt.ylabel("Rate per 100 words", fontsize=14)
 plt.legend(title="Edition")
